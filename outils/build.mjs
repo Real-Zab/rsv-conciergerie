@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, '..', 'public');
 const T = JSON.parse(fs.readFileSync(path.join(here, 'textes.json'), 'utf8'));
+// Photos préparées par outils/photos.py (noms stables : une vraie photo remplace une photo de démo sous le même nom).
+const P = JSON.parse(fs.readFileSync(path.join(here, 'photos.json'), 'utf8'));
 
 // Textes ajoutés pour la version déployée (titres de pages, espace membre, messages).
 const X = {
@@ -38,7 +40,19 @@ const X = {
     accEyebrow: 'Espace membre', accHello: 'Bienvenue,', accMail: 'E-mail', accPlan: 'Formule', accStatus: 'Statut',
     stPending: 'Demande en cours d’étude', stActive: 'Adhésion active', stSuspended: 'Suspendue',
     accSoon: '[Avantages membres, réservations et factures : à construire]', logout: 'Se déconnecter',
-    planPrivTxt: '[Avantages, tarif et conditions]', planCorpTxt: '[Avantages, tarif et conditions]'
+    planPrivTxt: '[Avantages, tarif et conditions]', planCorpTxt: '[Avantages, tarif et conditions]',
+    heroAlt: 'Villa face à l’océan au coucher du soleil',
+    galAll: 'Tout', galMore: 'Voir plus', galOpen: 'Agrandir la photo',
+    lbAria: 'Photo en grand', lbClose: 'Fermer', lbPrev: 'Photo précédente', lbNext: 'Photo suivante',
+    gVehEyebrow: 'La flotte', gVehTitle: 'Chaque véhicule, de près',
+    gVehBerlines: 'Berlines', gVehSuv: 'SUV et 4x4', gVehVans: 'Vans et minibus', gVehConv: 'Cabriolets',
+    gHotEyebrow: 'Hôtels partenaires', gHotTitle: 'Une chambre, une suite, une adresse choisie pour vous',
+    gHotIntro: 'Une sélection d’hôtels, réservés et suivis par votre concierge.',
+    gHotRooms: 'Chambres et suites', gHotPools: 'Piscines et jardins', gHotFacades: 'Façades', gHotHalls: 'Halls', gHotServices: 'Services',
+    gExpEyebrow: 'En images', gExpTitle: 'Gorée, Lac Rose, spa et plus encore',
+    gExpDest: 'Destinations et mer', gExpSpa: 'Spa et soins', gExpSport: 'Sport et forme',
+    gTabEyebrow: 'Tables', gTabTitle: 'Une adresse pour chaque soirée',
+    gTabTerr: 'Terrasses', gTabRooms: 'Salles', gTabDishes: 'Plats signature', gTabDrinks: 'Boissons'
   },
   en: {
     site: 'RSV Conciergerie',
@@ -68,7 +82,19 @@ const X = {
     accEyebrow: 'Member area', accHello: 'Welcome,', accMail: 'Email', accPlan: 'Plan', accStatus: 'Status',
     stPending: 'Request under review', stActive: 'Active membership', stSuspended: 'Suspended',
     accSoon: '[Member benefits, bookings and invoices: to be built]', logout: 'Sign out',
-    planPrivTxt: '[Benefits, price and terms]', planCorpTxt: '[Benefits, price and terms]'
+    planPrivTxt: '[Benefits, price and terms]', planCorpTxt: '[Benefits, price and terms]',
+    heroAlt: 'Oceanfront villa at sunset',
+    galAll: 'All', galMore: 'Show more', galOpen: 'Enlarge photo',
+    lbAria: 'Photo enlarged', lbClose: 'Close', lbPrev: 'Previous photo', lbNext: 'Next photo',
+    gVehEyebrow: 'The fleet', gVehTitle: 'Every vehicle, up close',
+    gVehBerlines: 'Sedans', gVehSuv: 'SUVs and 4x4s', gVehVans: 'Vans and minibuses', gVehConv: 'Convertibles',
+    gHotEyebrow: 'Partner hotels', gHotTitle: 'A room, a suite, an address chosen for you',
+    gHotIntro: 'A selection of hotels, booked and followed by your concierge.',
+    gHotRooms: 'Rooms and suites', gHotPools: 'Pools and gardens', gHotFacades: 'Façades', gHotHalls: 'Lobbies', gHotServices: 'Services',
+    gExpEyebrow: 'In pictures', gExpTitle: 'Gorée, Lac Rose, spa and more',
+    gExpDest: 'Destinations and sea', gExpSpa: 'Spa and treatments', gExpSport: 'Fitness',
+    gTabEyebrow: 'Dining', gTabTitle: 'An address for every evening',
+    gTabTerr: 'Terraces', gTabRooms: 'Dining rooms', gTabDishes: 'Signature dishes', gTabDrinks: 'Drinks'
   }
 };
 
@@ -84,7 +110,10 @@ const ICON = {
   burger: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
   chevron: '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
   theme: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>',
-  login: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 12h11M10 8l4 4-4 4M14 4h6v16h-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+  login: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M3 12h11M10 8l4 4-4 4M14 4h6v16h-6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  close: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  prev: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+  next: '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 };
 // Liens des réseaux : à remplacer par les comptes RSV.
 const SOCIALS = [['instagram', 'Instagram', '#'], ['tiktok', 'TikTok', '#'], ['facebook', 'Facebook', '#'], ['youtube', 'YouTube', '#'], ['x', 'X', '#']];
@@ -175,7 +204,13 @@ ${SOCIALS.map(([k, n, h]) => `<li><a class="rs-${k}" href="${h}" aria-label="${n
 </div>
 <div class="copy">© 2026 RSV Conciergerie. ${esc(t.rights)}</div>
 </footer>
-<script src="/assets/site.js" defer></script>
+${body.includes('data-gallery') || body.includes('data-gal-shots') ? `<div class="lb" data-lb-root hidden role="dialog" aria-modal="true" aria-label="${esc(x.lbAria)}">
+<button type="button" class="lb__x" data-lb-close aria-label="${esc(x.lbClose)}">${ICON.close}</button>
+<button type="button" class="lb__nav lb__prev" data-lb-prev aria-label="${esc(x.lbPrev)}">${ICON.prev}</button>
+<figure class="lb__fig"><img alt="" decoding="async"><figcaption data-lb-count></figcaption></figure>
+<button type="button" class="lb__nav lb__next" data-lb-next aria-label="${esc(x.lbNext)}">${ICON.next}</button>
+</div>
+` : ''}<script src="/assets/site.js" defer></script>
 </body>
 </html>
 `;
@@ -183,8 +218,77 @@ ${SOCIALS.map(([k, n, h]) => `<li><a class="rs-${k}" href="${h}" aria-label="${n
 
 const ph = (tag, txt, cls = '') => `<div class="ph ${cls}"><div class="ph__tag">${esc(tag)}</div><div class="ph__txt">${esc(txt)}</div></div>`;
 
+// Photo : deux tailles, chargée au défilement sauf la première de la page. alt : texte propre, ou '' si décorative.
+function pic(name, lang, sizes, eager, alt) {
+  const p = P[name];
+  if (!p) throw new Error('Photo inconnue : ' + name);
+  const w2 = Math.min(1536, p.w);
+  const a = alt === undefined ? p[lang] : alt;
+  return `<img src="/photos/${name}-768.webp" srcset="/photos/${name}-768.webp 768w, /photos/${name}-1536.webp ${w2}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(a)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+const full = (name) => `/photos/${name}-1536.webp`;
+const slugs = (pre) => Object.keys(P).filter((k) => k.slice(0, -3) === pre && /-\d\d$/.test(k)).sort();
+
+// Bouton photo qui s'ouvre en grand (galerie).
+const gi = (n, i, lang, x, sizes) => `<button type="button" class="gi" data-gi data-g="${i}" data-full="${full(n)}" aria-label="${esc(x.galOpen)} : ${esc(P[n][lang])}">${pic(n, lang, sizes, false, '')}</button>`;
+
+// Galerie avec filtres et « Voir plus » : une dizaine de photos d'abord, le reste à la demande.
+function gallery(lang, x, g) {
+  const lists = g.groups.map(([, pres]) => pres.flatMap(slugs));
+  const all = [];
+  const longest = Math.max(...lists.map((l) => l.length));
+  for (let k = 0; k < longest; k++) lists.forEach((l, i) => { if (l[k]) all.push([l[k], i]); });
+  const chips = g.groups.length > 1 ? `<div class="chips" role="group" aria-label="${esc(g.title)}">
+<button type="button" class="chip-b" data-filter="all" aria-pressed="true">${esc(x.galAll)}</button>
+${g.groups.map(([l], i) => `<button type="button" class="chip-b" data-filter="${i}" aria-pressed="false">${esc(l)}</button>`).join('\n')}
+</div>` : '';
+  return `<section class="gal" data-gallery aria-labelledby="${g.id}">
+<div class="gal__head">
+<div class="stack">
+<div class="eyebrow">${esc(g.eyebrow)}</div>
+<h2 class="h2" id="${g.id}">${esc(g.title)}</h2>
+${g.intro ? `<p class="lead">${esc(g.intro)}</p>` : ''}
+</div>
+${chips}
+</div>
+<div class="gal__grid">
+${all.map(([n, i]) => gi(n, i, lang, x, '(min-width:1100px) 25vw, (min-width:720px) 34vw, 50vw')).join('\n')}
+</div>
+<div class="gal__foot"><button type="button" class="btn" data-more data-label="${esc(x.galMore)}" hidden></button></div>
+</section>`;
+}
+
+// Fiche d'une résidence : grande photo et vignettes.
+function shots(lang, x, list, first) {
+  const p = (n) => P[n];
+  return `<div class="shots" data-gal-shots>
+<button type="button" class="shots__main" data-shot-main aria-label="${esc(x.galOpen)}">${pic(list[0], lang, '(min-width:960px) 50vw, 100vw', first)}</button>
+${list.length > 1 ? `<div class="shots__thumbs">
+${list.map((n, k) => `<button type="button" class="shots__t" data-thumb data-full="${full(n)}" data-src="/photos/${n}-768.webp" data-srcset="/photos/${n}-768.webp 768w, /photos/${n}-1536.webp ${Math.min(1536, p(n).w)}w" data-w="${p(n).w}" data-h="${p(n).h}" data-alt="${esc(p(n)[lang])}" aria-pressed="${k === 0}" aria-label="${esc(p(n)[lang])} ${k + 1}/${list.length}"><img src="/photos/${n}-768.webp" width="${p(n).w}" height="${p(n).h}" alt="" loading="lazy" decoding="async"></button>`).join('\n')}
+</div>` : ''}
+</div>`;
+}
+
+// Photos de chaque page (démo : à remplacer par les vraies, sous les mêmes noms).
+const RES_SHOTS = [
+  ['residences-05', 'residences-03'],
+  ['residences-08', 'residences-02', 'residences-01'],
+  ['residences-07', 'residences-06', 'residences-04'],
+  ['experiences-destinations-03', 'experiences-destinations-01']
+];
+const VEH_SHOTS = ['vehicules-berlines-05', 'vehicules-suv-08', 'vehicules-vans-09', 'vehicules-vans-01'];
+const EXP_SHOTS = ['experiences-destinations-02', 'experiences-destinations-09', 'experiences-destinations-04', 'restaurants-terrasses-05', 'experiences-spa-07', null];
+
+// Page d'information : texte à gauche, photos à droite (sous le texte sur téléphone).
+function mosaic(lang, x, names) {
+  if (!names) return '';
+  return `<div class="mosaic mosaic--${names.length}" data-gallery>
+${names.map((n, i) => gi(n, 0, lang, x, '(min-width:960px) 50vw, 100vw')).join('\n')}
+</div>`;
+}
+
 const pages = {
-  home: (lang, t) => `<div class="split">
+  home: (lang, t, x) => `<div class="split">
 <section class="pane pane--center">
 <div class="eyebrow">${esc(t.homeEyebrow)}</div>
 <h1 class="h1 h1--home">${esc(t.homeH1a)}<br>${esc(t.homeH1b)} <em class="acc">${esc(t.homeH1c)}</em>.</h1>
@@ -194,13 +298,16 @@ const pages = {
 <a class="btn" href="${url('res', lang)}">${esc(t.ctaRes)}</a>
 </div>
 </section>
-${ph(t.videoTag, t.videoText, 'media')}
+<div class="media media--video">
+<picture><source media="(max-width:720px)" srcset="/media/hero-poster-portrait.webp"><img src="/media/hero-poster-paysage.webp" width="1600" height="900" alt="${esc(x.heroAlt)}" fetchpriority="high"></picture>
+<video data-hero data-land="/media/hero-paysage.mp4" data-port="/media/hero-portrait.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+</div>
 </div>
 <nav class="doors" aria-label="${esc(t.doorsAria)}">
 ${t.doors.map((d, i) => `<a class="door" href="${url(['res', 'veh', 'exp', 'book'][i], lang)}"><span class="door__k">${esc(d[0])}</span><span class="door__t">${esc(d[1])}</span><span class="door__l">${esc(d[2])}</span></a>`).join('\n')}
 </nav>`,
 
-  res: (lang, t) => `<div class="split">
+  res: (lang, t, x) => `<div class="split">
 <section class="pane">
 <div class="stack">
 <div class="eyebrow">${esc(t.resEyebrow)}</div>
@@ -213,7 +320,7 @@ ${t.res.map((r, i) => `<button type="button" class="pick" data-pick="r${i}" aria
 </section>
 <div class="detail">
 ${t.res.map((r, i) => `<article data-panel="r${i}"${i ? ' hidden' : ''} class="detail__one">
-${ph(t.photoTag, r[2])}
+${shots(lang, x, RES_SHOTS[i], i === 0)}
 <div class="detail__body">
 <div class="detail__top"><h2 class="detail__h">${esc(r[0])}</h2><span class="caps acc">${esc(r[1])}</span></div>
 <p>${esc(r[3])}</p>
@@ -225,9 +332,10 @@ ${ph(t.photoTag, r[2])}
 </div>
 </article>`).join('\n')}
 </div>
-</div>`,
+</div>
+${gallery(lang, x, { id: 'gal-hotels', eyebrow: x.gHotEyebrow, title: x.gHotTitle, intro: x.gHotIntro, groups: [[x.gHotRooms, ['hotels-chambres']], [x.gHotPools, ['hotels-piscines']], [x.gHotFacades, ['hotels-facades']], [x.gHotHalls, ['hotels-halls']], [x.gHotServices, ['hotels-services']]] })}`,
 
-  veh: (lang, t) => `<section class="intro">
+  veh: (lang, t, x) => `<section class="intro">
 <div class="stack">
 <div class="eyebrow">${esc(t.vehEyebrow)}</div>
 <h1 class="h1">${esc(t.vehH1)}</h1>
@@ -235,8 +343,8 @@ ${ph(t.photoTag, r[2])}
 <p class="lead">${esc(t.vehP)}</p>
 </section>
 <section class="cells">
-${t.veh.map((v) => `<article class="card">
-${ph(t.photoTag, v[0])}
+${t.veh.map((v, i) => `<article class="card">
+<figure class="fig">${pic(VEH_SHOTS[i], lang, '(min-width:960px) 25vw, (min-width:560px) 50vw, 100vw', i === 0, v[0])}</figure>
 <div class="card__body">
 <h2 class="card__h">${esc(v[1])}</h2>
 <p>${esc(v[2])}</p>
@@ -244,9 +352,10 @@ ${ph(t.photoTag, v[0])}
 <a class="link-acc" href="${url('book', lang)}">${esc(t.bookArrow)}</a>
 </div>
 </article>`).join('\n')}
-</section>`,
+</section>
+${gallery(lang, x, { id: 'gal-fleet', eyebrow: x.gVehEyebrow, title: x.gVehTitle, groups: [[x.gVehBerlines, ['vehicules-berlines']], [x.gVehSuv, ['vehicules-suv']], [x.gVehVans, ['vehicules-vans', 'vehicules-vans-limousine']], [x.gVehConv, ['vehicules-cabriolets']]] })}`,
 
-  exp: (lang, t) => `<div class="split">
+  exp: (lang, t, x) => `<div class="split">
 <section class="pane pane--narrow pane--between">
 <div class="stack stack--lg">
 <div class="eyebrow">${esc(t.expEyebrow)}</div>
@@ -256,9 +365,11 @@ ${ph(t.photoTag, v[0])}
 <div class="btn-row"><a class="btn btn--full" href="${url('book', lang)}">${esc(t.expCta)}</a></div>
 </section>
 <section class="cells cells--side">
-${t.exp.map((e, i) => `<a class="ph tile" href="${url('book', lang)}"${i === 5 ? ' id="offres"' : ''}><span class="ph__tag">${esc(e[0])}</span><span class="tile__t">${esc(e[1])}</span><span class="ph__txt">${esc(e[2])}</span></a>`).join('\n')}
+${t.exp.map((e, i) => `<a class="ph tile${EXP_SHOTS[i] ? ' tile--img' : ''}" href="${url('book', lang)}"${i === 5 ? ' id="offres"' : ''}>${EXP_SHOTS[i] ? pic(EXP_SHOTS[i], lang, '(min-width:960px) 25vw, (min-width:560px) 50vw, 100vw', false, '') : ''}<span class="ph__tag">${esc(e[0])}</span><span class="tile__t">${esc(e[1])}</span><span class="ph__txt">${esc(e[2])}</span></a>`).join('\n')}
 </section>
-</div>`,
+</div>
+${gallery(lang, x, { id: 'gal-exp', eyebrow: x.gExpEyebrow, title: x.gExpTitle, groups: [[x.gExpDest, ['experiences-destinations']], [x.gExpSpa, ['experiences-spa']], [x.gExpSport, ['experiences-sport']]] })}
+${gallery(lang, x, { id: 'gal-tables', eyebrow: x.gTabEyebrow, title: x.gTabTitle, groups: [[x.gTabTerr, ['restaurants-terrasses']], [x.gTabRooms, ['restaurants-salles']], [x.gTabDishes, ['restaurants-plats']], [x.gTabDrinks, ['restaurants-boissons']]] })}`,
 
   book: (lang, t, x) => `<div class="split">
 <section class="pane pane--narrow pane--between">
@@ -303,7 +414,8 @@ ${t.chips.map((c, i) => `<label class="chip"><input type="checkbox" name="inclus
 </section>
 </div>`,
 
-  member: (lang, t, x) => `<section class="pane info">
+  member: (lang, t, x) => `<div class="split">
+<section class="pane info">
 <div class="eyebrow">${esc(t.memEyebrow)}</div>
 <h1 class="h1">${esc(t.memH1)}</h1>
 <div class="plans">
@@ -315,11 +427,13 @@ ${t.chips.map((c, i) => `<label class="chip"><input type="checkbox" name="inclus
 <a class="btn btn--full" href="${url('login', lang)}#adhesion">${esc(t.memCta)}</a>
 <a class="btn" href="${url('book', lang)}">${esc(t.book)}</a>
 </div>
-</section>`,
+</section>
+${mosaic(lang, x, ['conciergerie-01', 'experiences-spa-01'])}
+</div>`,
 
-  events: (lang, t) => infoPage(t.evEyebrow, t.evH1, t.evLines, [url('book', lang), t.evCta]),
-  about: (lang, t) => infoPage(t.aboutEyebrow, t.aboutH1, t.aboutLines),
-  legal: (lang, t) => infoPage(t.legalEyebrow, t.legalH1, t.legalLines),
+  events: (lang, t, x) => infoPage(lang, x, t.evEyebrow, t.evH1, t.evLines, [url('book', lang), t.evCta], ['evenements-mariages-01', 'evenements-receptions-01', 'evenements-receptions-02']),
+  about: (lang, t, x) => infoPage(lang, x, t.aboutEyebrow, t.aboutH1, t.aboutLines, null, ['conciergerie-02', 'conciergerie-01']),
+  legal: (lang, t, x) => infoPage(lang, x, t.legalEyebrow, t.legalH1, t.legalLines),
 
   login: (lang, t, x) => `<section class="pane info" data-member>
 <div data-guest class="stack stack--lg">
@@ -368,8 +482,8 @@ ${t.chips.map((c, i) => `<label class="chip"><input type="checkbox" name="inclus
 </section>`
 };
 
-function infoPage(eyebrow, h1, lines, cta) {
-  return `<section class="pane info">
+function infoPage(lang, x, eyebrow, h1, lines, cta, imgs) {
+  const text = `<section class="pane info">
 <div class="eyebrow">${esc(eyebrow)}</div>
 <h1 class="h1">${esc(h1)}</h1>
 <div class="lines">
@@ -377,6 +491,7 @@ ${lines.map((l) => `<div>${esc(l)}</div>`).join('\n')}
 </div>
 ${cta ? `<div class="btn-row"><a class="btn btn--full" href="${cta[0]}">${esc(cta[1])}</a></div>` : ''}
 </section>`;
+  return imgs ? `<div class="split">\n${text}\n${mosaic(lang, x, imgs)}\n</div>` : text;
 }
 
 let n = 0;

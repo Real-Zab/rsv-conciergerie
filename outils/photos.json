@@ -1,0 +1,1045 @@
+{
+ "conciergerie-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Conciergerie et accueil",
+  "en": "Concierge and welcome",
+  "src": "a_close_up_high_end_product_style_still_life_a_l.jpg"
+ },
+ "conciergerie-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Conciergerie et accueil",
+  "en": "Concierge and welcome",
+  "src": "a_luxurious_hotel_concierge_behind_reception_desk.jpg"
+ },
+ "evenements-mariages-01": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Mariage en bord de mer",
+  "en": "Seaside wedding",
+  "src": "a_wide_cinematic_beach_wedding_setup_at_sunset_a.jpg"
+ },
+ "evenements-receptions-01": {
+  "w": 1448,
+  "h": 1086,
+  "fr": "Réception et décor",
+  "en": "Reception and decor",
+  "src": "a_luxurious_elegant_interior_event_decor_scene_a.jpg"
+ },
+ "evenements-receptions-02": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Réception et décor",
+  "en": "Reception and decor",
+  "src": "a_wide_elegant_corporate_banquet_event_hall_at_ni.jpg"
+ },
+ "experiences-destinations-01": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_cinematic_landscape_at_sunrise_a_massive_iconi.jpg"
+ },
+ "experiences-destinations-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_cinematic_sunlit_street_scene_on_île_de_gorée_l.jpg"
+ },
+ "experiences-destinations-03": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_cinematic_sunset_scene_at_a_luxury_lodge_by_the.jpg"
+ },
+ "experiences-destinations-04": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_cinematic_wide_seascape_at_sunset_a_sailboat_la.jpg"
+ },
+ "experiences-destinations-05": {
+  "w": 1774,
+  "h": 887,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_crisp_photorealistic_marina_waterfront_scene_at.jpg"
+ },
+ "experiences-destinations-06": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_high_resolution_aerial_drone_view_of_a_luxurious.jpg"
+ },
+ "experiences-destinations-07": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_luxurious_yacht_deck_scene_at_sunset_late_golden.jpg"
+ },
+ "experiences-destinations-08": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_photorealistic_luxury_beach_resort_scene_at_gold.jpg"
+ },
+ "experiences-destinations-09": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Destination et sortie en mer",
+  "en": "Destination and boat trip",
+  "src": "a_wide_cinematic_landscape_photo_of_a_pink_salt_l.jpg"
+ },
+ "experiences-spa-01": {
+  "w": 1670,
+  "h": 942,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_close_up_still_life_spa_ritual_scene_on_a_wooden.jpg"
+ },
+ "experiences-spa-02": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_luxurious_modern_hammam_steam_room_spa_interior.jpg"
+ },
+ "experiences-spa-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_luxurious_spa_bathroom_still_life_scene_a_woode.jpg"
+ },
+ "experiences-spa-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_luxurious_spa_like_bathroom_scene_a_bright_mode.jpg"
+ },
+ "experiences-spa-05": {
+  "w": 1670,
+  "h": 942,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_luxurious_spa_relaxation_lounge_wide_interio.jpg"
+ },
+ "experiences-spa-06": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_luxurious_spa_still_life_scene_on_a_stone_counte.jpg"
+ },
+ "experiences-spa-07": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Spa et soins",
+  "en": "Spa and treatments",
+  "src": "a_serene_luxurious_spa_treatment_room_interior_a.jpg"
+ },
+ "experiences-sport-01": {
+  "w": 1670,
+  "h": 942,
+  "fr": "Sport et bien-être",
+  "en": "Fitness and wellness",
+  "src": "a_bright_serene_yoga_studio_interior_with_large_f.jpg"
+ },
+ "experiences-sport-02": {
+  "w": 1670,
+  "h": 942,
+  "fr": "Sport et bien-être",
+  "en": "Fitness and wellness",
+  "src": "a_modern_luxury_gym_interior_with_large_floor_to_c.jpg"
+ },
+ "hotels-chambres-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_bright_elegant_modern_hotel_bedroom_interior_a.jpg"
+ },
+ "hotels-chambres-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_close_up_high_detail_hotel_style_bed_scene_cha.jpg"
+ },
+ "hotels-chambres-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_close_up_luxury_bathroom_detail_shot_a_marble_s.jpg"
+ },
+ "hotels-chambres-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_hotel_bedroom_at_night_a_cozy_warmly.jpg"
+ },
+ "hotels-chambres-05": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_hotel_bedroom_office_scene_chambre_av.jpg"
+ },
+ "hotels-chambres-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_hotel_bedroom_with_a_balcony_breakfast.jpg"
+ },
+ "hotels-chambres-07": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_hotel_room_entrance_scene_with_a_focus.jpg"
+ },
+ "hotels-chambres-08": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_modern_bathroom_interior_as_the_first.jpg"
+ },
+ "hotels-chambres-09": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_modern_bathroom_suite_8_10_a_bright.jpg"
+ },
+ "hotels-chambres-10": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_modern_bedroom_interior_with_a_sea_vie.jpg"
+ },
+ "hotels-chambres-11": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_modern_presidential_suite_bedroom_inte.jpg"
+ },
+ "hotels-chambres-12": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_modern_shower_scene_a_walk_in_italie.jpg"
+ },
+ "hotels-chambres-13": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_luxurious_modern_suite_living_room_bedroom_2_10.jpg"
+ },
+ "hotels-chambres-14": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Chambre ou suite d’hôtel",
+  "en": "Hotel room or suite",
+  "src": "a_wide_luxurious_modern_bedroom_suite_with_open_s.jpg"
+ },
+ "hotels-facades-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "a_bright_golden_morning_exterior_architectural_sc.jpg"
+ },
+ "hotels-facades-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "a_luxurious_modern_family_hotel_room_interior_wid.jpg"
+ },
+ "hotels-facades-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "a_luxurious_resort_hotel_entrance_scene_in_bright.jpg"
+ },
+ "hotels-facades-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "a_night_time_luxury_balcony_scene_overlooking_a_co.jpg"
+ },
+ "hotels-facades-05": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "a_night_time_luxury_hotel_entrance_driveway_scene.jpg"
+ },
+ "hotels-facades-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "a_photorealistic_luxury_seaside_terrace_at_sunset.jpg"
+ },
+ "hotels-facades-07": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Façade et extérieurs d’un hôtel",
+  "en": "Hotel façade and grounds",
+  "src": "rooftop_terrace_of_a_luxury_hotel_at_sunset_a_sty.jpg"
+ },
+ "hotels-halls-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Hall et réception d’hôtel",
+  "en": "Hotel lobby and reception",
+  "src": "a_luxurious_hotel_corridor_hallway_interior_wide.jpg"
+ },
+ "hotels-halls-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Hall et réception d’hôtel",
+  "en": "Hotel lobby and reception",
+  "src": "a_luxurious_hotel_lobby_interior_with_a_dramatic_c.jpg"
+ },
+ "hotels-halls-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Hall et réception d’hôtel",
+  "en": "Hotel lobby and reception",
+  "src": "a_luxurious_hotel_lobby_reception_hall_interior_a.jpg"
+ },
+ "hotels-halls-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Hall et réception d’hôtel",
+  "en": "Hotel lobby and reception",
+  "src": "a_luxurious_hotel_lounge_reception_style_seating_a.jpg"
+ },
+ "hotels-halls-05": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Hall et réception d’hôtel",
+  "en": "Hotel lobby and reception",
+  "src": "a_luxurious_hotel_lounge_scene_close_up_a_polishe.jpg"
+ },
+ "hotels-halls-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Hall et réception d’hôtel",
+  "en": "Hotel lobby and reception",
+  "src": "a_luxurious_hotel_reception_scene_no_people_wid.jpg"
+ },
+ "hotels-piscines-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_golden_hour_coastal_luxury_hotel_resort_scene_a.jpg"
+ },
+ "hotels-piscines-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_luxurious_indoor_outdoor_courtyard_atrium_scene.jpg"
+ },
+ "hotels-piscines-03": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_luxurious_indoor_outdoor_resort_pool_scene_at_du.jpg"
+ },
+ "hotels-piscines-04": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_luxurious_outdoor_terrace_lounge_at_sunrise_over.jpg"
+ },
+ "hotels-piscines-05": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_luxurious_resort_pool_bar_scene_at_sunset_twilig.jpg"
+ },
+ "hotels-piscines-06": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_luxurious_resort_poolside_sunset_scene_a_high_e.jpg"
+ },
+ "hotels-piscines-07": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_luxurious_tropical_resort_scene_at_sunset_an_in.jpg"
+ },
+ "hotels-piscines-08": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "a_nighttime_luxury_resort_pool_scene_a_wide_cine.jpg"
+ },
+ "hotels-piscines-09": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "aerial_overview_shot_from_above_of_a_luxurious_res.jpg"
+ },
+ "hotels-piscines-10": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Piscine et jardin d’hôtel",
+  "en": "Hotel pool and garden",
+  "src": "aerial_wide_shot_of_a_luxury_seaside_resort_hotel.jpg"
+ },
+ "hotels-services-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Service et détails d’hôtel",
+  "en": "Hotel service and details",
+  "src": "a_luxurious_hospitality_close_up_scene_a_hotel_ro.jpg"
+ },
+ "hotels-services-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Service et détails d’hôtel",
+  "en": "Hotel service and details",
+  "src": "a_luxurious_hotel_bar_scene_a_polished_dark_marbl.jpg"
+ },
+ "hotels-services-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Service et détails d’hôtel",
+  "en": "Hotel service and details",
+  "src": "a_luxurious_interior_still_life_scene_a_close_de.jpg"
+ },
+ "residences-01": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_luxurious_modern_living_room_interior_scene_in_w.jpg"
+ },
+ "residences-02": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_luxurious_modern_living_room_interior_warm_neut.jpg"
+ },
+ "residences-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_luxurious_modern_living_room_interior_with_a_war.jpg"
+ },
+ "residences-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_luxurious_modern_tropical_courtyard_villa_patio.jpg"
+ },
+ "residences-05": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_luxurious_seaside_modern_villa_exterior_scene_at.jpg"
+ },
+ "residences-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_wide_cinematic_exterior_shot_of_a_modern_luxury.jpg"
+ },
+ "residences-07": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_wide_exterior_architectural_scene_at_dusk_early.jpg"
+ },
+ "residences-08": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Résidence de standing à Dakar",
+  "en": "High-end residence in Dakar",
+  "src": "a_wide_luxurious_modern_apartment_balcony_terrace.jpg"
+ },
+ "restaurants-boissons-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Boisson servie à table",
+  "en": "Drink served at the table",
+  "src": "a_luxurious_beverage_cellar_tasting_room_interior.jpg"
+ },
+ "restaurants-plats-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Plat signature d’un restaurant",
+  "en": "Restaurant signature dish",
+  "src": "a_close_up_high_detail_food_photography_scene_a.jpg"
+ },
+ "restaurants-plats-02": {
+  "w": 1312,
+  "h": 1199,
+  "fr": "Plat signature d’un restaurant",
+  "en": "Restaurant signature dish",
+  "src": "a_close_up_top_down_food_photography_scene_on_a_ta.jpg"
+ },
+ "restaurants-plats-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Plat signature d’un restaurant",
+  "en": "Restaurant signature dish",
+  "src": "a_high_detail_gourmet_food_photography_scene_a_c.jpg"
+ },
+ "restaurants-plats-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Plat signature d’un restaurant",
+  "en": "Restaurant signature dish",
+  "src": "a_high_detalle_food_photography_dish_a_whole_gril.jpg"
+ },
+ "restaurants-salles-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_bright_elegant_empty_restaurant_dining_room_be.jpg"
+ },
+ "restaurants-salles-02": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_close_up_high_detail_restaurant_food_photograph.jpg"
+ },
+ "restaurants-salles-03": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_detailed_realistic_restaurant_interior_scene_a.jpg"
+ },
+ "restaurants-salles-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_luxurious_breakfast_buffet_scene_in_a_bright_up.jpg"
+ },
+ "restaurants-salles-05": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_luxurious_private_dining_room_scene_a_long_wood.jpg"
+ },
+ "restaurants-salles-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_luxurious_restaurant_lounge_corner_at_warm_eveni.jpg"
+ },
+ "restaurants-salles-07": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_luxurious_seaside_restaurant_interior_at_sunset.jpg"
+ },
+ "restaurants-salles-08": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_refined_modern_restaurant_interior_scene_a_din.jpg"
+ },
+ "restaurants-salles-09": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Salle de restaurant",
+  "en": "Restaurant dining room",
+  "src": "a_warm_elegant_restaurant_interior_in_the_evening.jpg"
+ },
+ "restaurants-terrasses-01": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_bright_luxurious_outdoor_terrace_breakfast_spre.jpg"
+ },
+ "restaurants-terrasses-02": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_cinematic_nighttime_outdoor_dining_scene_a_long.jpg"
+ },
+ "restaurants-terrasses-03": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_luxurious_outdoor_breakfast_terrace_overlooking.jpg"
+ },
+ "restaurants-terrasses-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_luxurious_outdoor_restaurant_terrace_scene_at_du.jpg"
+ },
+ "restaurants-terrasses-05": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_luxurious_romantic_seaside_dinner_terrace_at_sun.jpg"
+ },
+ "restaurants-terrasses-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_luxurious_seaside_outdoor_dining_terrace_in_warm.jpg"
+ },
+ "restaurants-terrasses-07": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_romantic_luxurious_outdoor_dining_table_for_two.jpg"
+ },
+ "restaurants-terrasses-08": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_wide_cinematic_nighttime_rooftop_terrace_restau.jpg"
+ },
+ "restaurants-terrasses-09": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_wide_cinematic_sunset_seaside_terrace_restauran.jpg"
+ },
+ "restaurants-terrasses-10": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Terrasse de restaurant face à la mer",
+  "en": "Seaside restaurant terrace",
+  "src": "a_wide_lush_outdoor_garden_restaurant_scene_at_ni.jpg"
+ },
+ "vehicules-berlines-01": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_cinematic_high_end_hotel_entrance_scene_a_blac.jpg"
+ },
+ "vehicules-berlines-02": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_cinematic_photo_realistic_scene_of_a_glossy_blac.jpg"
+ },
+ "vehicules-berlines-03": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_cinematic_photorealistic_golden_hour_scene_of_a.jpg"
+ },
+ "vehicules-berlines-04": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_clean_cinematic_side_profile_shot_of_a_sleek_bl.jpg"
+ },
+ "vehicules-berlines-05": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_cinematic_hotel_entrance_scene_in_warm_to.jpg"
+ },
+ "vehicules-berlines-06": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_cinematic_photorealistic_scene_at_an_air.jpg"
+ },
+ "vehicules-berlines-07": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_cinematic_ultra_realistic_night_time_lux.jpg"
+ },
+ "vehicules-berlines-08": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_high_detail_close_up_automotive_shot_in_w.jpg"
+ },
+ "vehicules-berlines-09": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_high_end_luxury_scene_outdoors_at_a_hotel.jpg"
+ },
+ "vehicules-berlines-10": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_high_end_photorealistic_exterior_automot.jpg"
+ },
+ "vehicules-berlines-11": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_crisp_high_resolution_realistic_interior_car_p.jpg"
+ },
+ "vehicules-berlines-12": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_luxurious_modern_car_interior_photographed_from.jpg"
+ },
+ "vehicules-berlines-13": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_photorealistic_cinematic_airport_terminal_curbs.jpg"
+ },
+ "vehicules-berlines-14": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_photorealistic_cinematic_luxury_scene_a_glossy.jpg"
+ },
+ "vehicules-berlines-15": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Berline de prestige",
+  "en": "Prestige sedan",
+  "src": "a_realistic_cinematic_luxury_scene_outside_a_hote.jpg"
+ },
+ "vehicules-cabriolets-01": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Cabriolet de luxe",
+  "en": "Luxury convertible",
+  "src": "a_cinematic_photorealistic_night_scene_a_luxurio.jpg"
+ },
+ "vehicules-cabriolets-02": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Cabriolet de luxe",
+  "en": "Luxury convertible",
+  "src": "a_crisp_high_end_photorealistic_daytime_scene_a.jpg"
+ },
+ "vehicules-cabriolets-03": {
+  "w": 1774,
+  "h": 887,
+  "fr": "Cabriolet de luxe",
+  "en": "Luxury convertible",
+  "src": "a_crisp_high_resolution_photorealistic_side_prof.jpg"
+ },
+ "vehicules-cabriolets-04": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Cabriolet de luxe",
+  "en": "Luxury convertible",
+  "src": "a_detailed_high_resolution_realistic_photo_of_a.jpg"
+ },
+ "vehicules-cabriolets-05": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Cabriolet de luxe",
+  "en": "Luxury convertible",
+  "src": "a_high_quality_cinematic_photo_of_a_white_mercede.jpg"
+ },
+ "vehicules-cabriolets-06": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Cabriolet de luxe",
+  "en": "Luxury convertible",
+  "src": "a_luxurious_photorealistic_scene_a_wide_bright_d.jpg"
+ },
+ "vehicules-suv-01": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_cinematic_high_detail_photo_realistic_scene_a.jpg"
+ },
+ "vehicules-suv-02": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_cinematic_high_end_photograph_of_a_black_merced.jpg"
+ },
+ "vehicules-suv-03": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_cinematic_highly_detailed_sunset_scene_at_lac_r.jpg"
+ },
+ "vehicules-suv-04": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_cinematic_ultra_detailed_high_resolution_outdo.jpg"
+ },
+ "vehicules-suv-05": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_cinematic_ultra_detailed_photograph_of_a_dark_f.jpg"
+ },
+ "vehicules-suv-06": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_crisp_cinematic_nighttime_luxury_scene_a_white.jpg"
+ },
+ "vehicules-suv-07": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_crisp_high_end_automotive_photo_of_a_white_luxu.jpg"
+ },
+ "vehicules-suv-08": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_crisp_high_resolution_cinematic_side_profile_c.jpg"
+ },
+ "vehicules-suv-09": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_crisp_photorealistic_cinematic_side_profile_sc.jpg"
+ },
+ "vehicules-suv-10": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_crisp_ultra_detailed_wide_angle_interior_shot_o.jpg"
+ },
+ "vehicules-suv-11": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_dramatic_cinematic_front_low_angle_shot_of_a_wh.jpg"
+ },
+ "vehicules-suv-12": {
+  "w": 1670,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_high_end_luxury_suv_rear_passenger_interior_in_b.jpg"
+ },
+ "vehicules-suv-13": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_high_end_realistic_interior_shot_of_a_mercedes.jpg"
+ },
+ "vehicules-suv-14": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_high_resolution_photorealistic_exterior_scene_o.jpg"
+ },
+ "vehicules-suv-15": {
+  "w": 1536,
+  "h": 1024,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_high_resolution_photorealistic_view_of_a_luxury.jpg"
+ },
+ "vehicules-suv-16": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_highly_detailed_cinematic_luxury_scene_a_gloss.jpg"
+ },
+ "vehicules-suv-17": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_highly_detailed_realistic_close_up_interior_sho.jpg"
+ },
+ "vehicules-suv-18": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_highly_detailed_realistic_interior_car_cockpit.jpg"
+ },
+ "vehicules-suv-19": {
+  "w": 1670,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_hyper_realistic_ultra_detailed_close_up_exterio.jpg"
+ },
+ "vehicules-suv-20": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_luxurious_photorealistic_exterior_scene_a_whit.jpg"
+ },
+ "vehicules-suv-21": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_night_time_luxury_event_scene_a_glossy_black_br.jpg"
+ },
+ "vehicules-suv-22": {
+  "w": 1672,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_realistic_high_detail_interior_of_a_mercedes_be.jpg"
+ },
+ "vehicules-suv-23": {
+  "w": 1671,
+  "h": 941,
+  "fr": "SUV et 4x4 de luxe",
+  "en": "Luxury SUV and 4x4",
+  "src": "a_realistic_highly_detailed_outdoor_vehicle_scene.jpg"
+ },
+ "vehicules-vans-01": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_crisp_cinematic_high_detail_photo_real_scene_a.jpg"
+ },
+ "vehicules-vans-02": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_crisp_cinematic_high_end_travel_transport_scen.jpg"
+ },
+ "vehicules-vans-03": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_crisp_luxurious_close_up_exterior_interior_deta.jpg"
+ },
+ "vehicules-vans-04": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_crisp_photo_realistic_image_of_a_luxury_black_v.jpg"
+ },
+ "vehicules-vans-05": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_crisp_realistic_high_end_luxury_van_scene_in_f.jpg"
+ },
+ "vehicules-vans-06": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_dramatic_high_detail_night_time_luxury_scene_a.jpg"
+ },
+ "vehicules-vans-07": {
+  "w": 1671,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_high_end_nighttime_hotel_entrance_scene_a_gloss.jpg"
+ },
+ "vehicules-vans-08": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_high_resolution_aerial_drone_style_cinematic_sho.jpg"
+ },
+ "vehicules-vans-09": {
+  "w": 1672,
+  "h": 941,
+  "fr": "Van de prestige",
+  "en": "Prestige van",
+  "src": "a_luxurious_van_interior_vip_lounge_shot_from_in.jpg"
+ },
+ "vehicules-vans-limousine-01": {
+  "w": 1670,
+  "h": 941,
+  "fr": "Intérieur de véhicule de cérémonie",
+  "en": "Ceremonial vehicle interior",
+  "src": "a_luxurious_cinematic_interior_shot_of_a_mercedes.jpg"
+ }
+}
