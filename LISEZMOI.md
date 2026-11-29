@@ -48,6 +48,7 @@ Activer un membre (remplacer 1 par son id) :
 
 - Les photos actuelles sont des images de démonstration. Elles se trouvent dans `public/photos/` (deux tailles par image : `-768.webp` et `-1536.webp`).
 - Pour remplacer une photo de démo par une vraie : préparez la vraie photo en deux tailles WebP (768 et 1536 pixels de large), donnez-lui exactement le même nom, et déposez-la sur GitHub dans `public/photos/`. Le site la prend sans autre réglage. Les visiteurs la voient au plus tard une heure après (cache).
+- 
 - La vidéo d'accueil est dans `public/media/` : `hero-paysage.mp4` (ordinateur), `hero-portrait.mp4` (téléphone) et les images fixes `hero-poster-*.webp`. Même principe : même nom pour remplacer. Gardez-la muette, de 8 à 15 secondes, et sous 3 Mo.
 - `outils/photos.py` convertit un dossier de photos et écrit `outils/photos.json` ; `outils/build.mjs` regénère les pages (`node outils/build.mjs`). Utile seulement pour ajouter de nouvelles photos ou en retirer.
 - Les images de démo montrent parfois des marques ou des textes (modèles de voitures, panneaux). À remplacer avant l'ouverture au public.
