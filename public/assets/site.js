@@ -136,6 +136,7 @@
         thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         main.src = b.dataset.src; main.srcset = b.dataset.srcset;
         main.width = b.dataset.w; main.height = b.dataset.h; main.alt = b.dataset.alt;
+        var n = $('[data-shot-n]', g); if (n) n.textContent = (thumbs.indexOf(b) + 1) + ' / ' + thumbs.length;
       });
     });
   });
@@ -143,7 +144,7 @@
   /* Galeries : filtres et « Voir plus » */
   $all('.gal[data-gallery]').forEach(function (g) {
     var chips = $all('[data-filter]', g), items = $all('[data-gi]', g), more = $('[data-more]', g), foot = $('.gal__foot', g);
-    var filter = 'all', limit = 0;
+    var filter = chips.length ? chips[0].dataset.filter : 'all', limit = 0;
     var step = function () { return window.matchMedia('(max-width:719px)').matches ? 6 : 12; };
     function apply() {
       var shown = 0, total = 0;

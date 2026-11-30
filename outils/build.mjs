@@ -42,7 +42,7 @@ const X = {
     accSoon: '[Avantages membres, réservations et factures : à construire]', logout: 'Se déconnecter',
     planPrivTxt: '[Avantages, tarif et conditions]', planCorpTxt: '[Avantages, tarif et conditions]',
     heroAlt: 'Villa face à l’océan au coucher du soleil',
-    galAll: 'Tout', galMore: 'Voir plus', galOpen: 'Agrandir la photo',
+    galAll: 'Tout', galMore: 'Voir plus', galOpen: 'Agrandir la photo', galZoom: 'Agrandir',
     lbAria: 'Photo en grand', lbClose: 'Fermer', lbPrev: 'Photo précédente', lbNext: 'Photo suivante',
     gVehEyebrow: 'La flotte', gVehTitle: 'Chaque véhicule, de près',
     gVehBerlines: 'Berlines', gVehSuv: 'SUV et 4x4', gVehVans: 'Vans et minibus', gVehConv: 'Cabriolets',
@@ -84,7 +84,7 @@ const X = {
     accSoon: '[Member benefits, bookings and invoices: to be built]', logout: 'Sign out',
     planPrivTxt: '[Benefits, price and terms]', planCorpTxt: '[Benefits, price and terms]',
     heroAlt: 'Oceanfront villa at sunset',
-    galAll: 'All', galMore: 'Show more', galOpen: 'Enlarge photo',
+    galAll: 'All', galMore: 'Show more', galOpen: 'Enlarge photo', galZoom: 'Enlarge',
     lbAria: 'Photo enlarged', lbClose: 'Close', lbPrev: 'Previous photo', lbNext: 'Next photo',
     gVehEyebrow: 'The fleet', gVehTitle: 'Every vehicle, up close',
     gVehBerlines: 'Sedans', gVehSuv: 'SUVs and 4x4s', gVehVans: 'Vans and minibuses', gVehConv: 'Convertibles',
@@ -227,20 +227,30 @@ function pic(name, lang, sizes, eager, alt) {
   return `<img src="/photos/${name}-768.webp" srcset="/photos/${name}-768.webp 768w, /photos/${name}-1536.webp ${w2}w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(a)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 const full = (name) => `/photos/${name}-1536.webp`;
-const slugs = (pre) => Object.keys(P).filter((k) => k.slice(0, -3) === pre && /-\d\d$/.test(k)).sort();
+// Photos écartées (sujet qui ne va pas avec la page) et ordre d'affichage : extérieurs d'abord, intérieurs et détails ensuite.
+const HIDE = new Set(['vehicules-suv-02', 'vehicules-suv-03']);
+const ORDER = {
+  'vehicules-berlines': [2, 3, 4, 6, 7, 9, 10, 14, 13, 1, 5, 15, 8, 11, 12],
+  'vehicules-suv': [7, 6, 20, 8, 11, 1, 4, 5, 9, 16, 21, 14, 19, 23, 10, 12, 15, 17, 18, 13, 22],
+  'vehicules-vans': [1, 2, 5, 6, 7, 3, 8, 9],
+  'vehicules-cabriolets': [2, 3, 5, 6, 1, 4]
+};
+const slugs = (pre) => {
+  const all = Object.keys(P).filter((k) => k.slice(0, -3) === pre && /-\d\d$/.test(k) && !HIDE.has(k)).sort();
+  if (!ORDER[pre]) return all;
+  return ORDER[pre].map((n) => `${pre}-${String(n).padStart(2, '0')}`).filter((k) => all.includes(k));
+};
 
 // Bouton photo qui s'ouvre en grand (galerie).
-const gi = (n, i, lang, x, sizes) => `<button type="button" class="gi" data-gi data-g="${i}" data-full="${full(n)}" aria-label="${esc(x.galOpen)} : ${esc(P[n][lang])}">${pic(n, lang, sizes, false, '')}</button>`;
+const gi = (n, i, lang, x, sizes) => `<button type="button" class="gi" data-gi data-g="${i}" data-full="${full(n)}" aria-label="${esc(x.galOpen)} : ${esc(P[n][lang])}">${pic(n, lang, sizes, false, '')}<span class="gi__z" aria-hidden="true"></span></button>`;
 
 // Galerie avec filtres et « Voir plus » : une dizaine de photos d'abord, le reste à la demande.
 function gallery(lang, x, g) {
   const lists = g.groups.map(([, pres]) => pres.flatMap(slugs));
   const all = [];
-  const longest = Math.max(...lists.map((l) => l.length));
-  for (let k = 0; k < longest; k++) lists.forEach((l, i) => { if (l[k]) all.push([l[k], i]); });
+  lists.forEach((l, i) => l.forEach((n) => all.push([n, i])));
   const chips = g.groups.length > 1 ? `<div class="chips" role="group" aria-label="${esc(g.title)}">
-<button type="button" class="chip-b" data-filter="all" aria-pressed="true">${esc(x.galAll)}</button>
-${g.groups.map(([l], i) => `<button type="button" class="chip-b" data-filter="${i}" aria-pressed="false">${esc(l)}</button>`).join('\n')}
+${g.groups.map(([l], i) => `<button type="button" class="chip-b" data-filter="${i}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('\n')}
 </div>` : '';
   return `<section class="gal" data-gallery aria-labelledby="${g.id}">
 <div class="gal__head">
@@ -262,7 +272,7 @@ ${all.map(([n, i]) => gi(n, i, lang, x, '(min-width:1100px) 25vw, (min-width:720
 function shots(lang, x, list, first) {
   const p = (n) => P[n];
   return `<div class="shots" data-gal-shots>
-<button type="button" class="shots__main" data-shot-main aria-label="${esc(x.galOpen)}">${pic(list[0], lang, '(min-width:960px) 50vw, 100vw', first)}</button>
+<button type="button" class="shots__main" data-shot-main aria-label="${esc(x.galOpen)}">${pic(list[0], lang, '(min-width:960px) 50vw, 100vw', first)}<span class="shots__zoom" aria-hidden="true"><span class="shots__n" data-shot-n>1 / ${list.length}</span><span class="shots__go">${esc(x.galZoom)}</span></span></button>
 ${list.length > 1 ? `<div class="shots__thumbs">
 ${list.map((n, k) => `<button type="button" class="shots__t" data-thumb data-full="${full(n)}" data-src="/photos/${n}-768.webp" data-srcset="/photos/${n}-768.webp 768w, /photos/${n}-1536.webp ${Math.min(1536, p(n).w)}w" data-w="${p(n).w}" data-h="${p(n).h}" data-alt="${esc(p(n)[lang])}" aria-pressed="${k === 0}" aria-label="${esc(p(n)[lang])} ${k + 1}/${list.length}"><img src="/photos/${n}-768.webp" width="${p(n).w}" height="${p(n).h}" alt="" loading="lazy" decoding="async"></button>`).join('\n')}
 </div>` : ''}
@@ -276,7 +286,7 @@ const RES_SHOTS = [
   ['residences-07', 'residences-06', 'residences-04'],
   ['experiences-destinations-03', 'experiences-destinations-01']
 ];
-const VEH_SHOTS = ['vehicules-berlines-05', 'vehicules-suv-08', 'vehicules-vans-09', 'vehicules-vans-01'];
+const VEH_SHOTS = ['vehicules-berlines-05', 'vehicules-suv-07', 'vehicules-vans-09', 'vehicules-berlines-13'];
 const EXP_SHOTS = ['experiences-destinations-02', 'experiences-destinations-09', 'experiences-destinations-04', 'restaurants-terrasses-05', 'experiences-spa-07', null];
 
 // Page d'information : texte à gauche, photos à droite (sous le texte sur téléphone).
@@ -289,9 +299,9 @@ ${names.map((n, i) => gi(n, 0, lang, x, '(min-width:960px) 50vw, 100vw')).join('
 
 const pages = {
   home: (lang, t, x) => `<div class="split">
-<section class="pane pane--center">
+<section class="pane pane--center pane--home">
 <div class="eyebrow">${esc(t.homeEyebrow)}</div>
-<h1 class="h1 h1--home">${esc(t.homeH1a)}<br>${esc(t.homeH1b)} <em class="acc">${esc(t.homeH1c)}</em>.</h1>
+<h1 class="h1 h1--home"><span class="ln">${esc(t.homeH1a)}</span><span class="ln">${esc(t.homeH1b)} <em class="acc">${esc(t.homeH1c)}</em>.</span></h1>
 <p class="lead">${esc(t.homeP)}</p>
 <div class="btn-row">
 <a class="btn btn--full" href="${url('book', lang)}">${esc(t.ctaPlan)}</a>
@@ -342,14 +352,14 @@ ${gallery(lang, x, { id: 'gal-hotels', eyebrow: x.gHotEyebrow, title: x.gHotTitl
 </div>
 <p class="lead">${esc(t.vehP)}</p>
 </section>
-<section class="cells">
+<section class="cells cells--cards">
 ${t.veh.map((v, i) => `<article class="card">
 <figure class="fig">${pic(VEH_SHOTS[i], lang, '(min-width:960px) 25vw, (min-width:560px) 50vw, 100vw', i === 0, v[0])}</figure>
 <div class="card__body">
 <h2 class="card__h">${esc(v[1])}</h2>
 <p>${esc(v[2])}</p>
 <div class="caps">${esc(v[3])}</div>
-<a class="link-acc" href="${url('book', lang)}">${esc(t.bookArrow)}</a>
+<a class="btn btn--block card__cta" href="${url('book', lang)}">${esc(t.bookArrow)}</a>
 </div>
 </article>`).join('\n')}
 </section>

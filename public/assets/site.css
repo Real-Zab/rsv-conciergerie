@@ -252,3 +252,77 @@ html.is-lb{overflow:hidden}
 .lb__prev{left:8px}
 .lb__next{right:8px}
 @media (max-width:719px){.lb__fig{padding:56px 0 16px}.lb__nav{top:auto;bottom:4px;margin-top:0}.lb__prev{left:12px}.lb__next{right:12px}.lb__fig figcaption{order:3;margin-bottom:8px}}
+
+/* ===== Mise en ordre (30/11) : blocs séparés, indices sur les photos, titre d'accueil sur une ligne ===== */
+
+/* Accueil : chaque phrase du titre tient sur une seule ligne, quelle que soit la largeur */
+.pane--home{container-type:inline-size}
+.h1--home .ln{display:block;white-space:nowrap}
+@supports (width:1cqw){.h1--home{font-size:clamp(28px,9.6cqw,78px)}html[lang="en"] .h1--home{font-size:clamp(24px,7.2cqw,64px)}}
+
+/* Accueil : quatre blocs */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px var(--gut) 24px;border-top:1px solid var(--fg)}
+.door{position:relative;flex:none;min-height:116px;padding:18px 16px 40px;gap:6px;border:1px solid var(--fg)}
+.door::after{content:"\2192";position:absolute;right:16px;bottom:12px;font-size:20px;line-height:1;color:var(--acc)}
+.door__t{font-size:clamp(20px,5.4vw,26px)}
+.door__l{display:none}
+@media (min-width:720px){
+  .door{padding:22px 22px 46px;min-height:150px}
+  .door__l{display:block}
+}
+@media (min-width:960px){
+  .doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:24px var(--gut) 28px}
+}
+.door:active{background:var(--fg);color:var(--bg)}
+.door:active .door__k,.door:active::after{color:inherit}
+@media (hover:hover){
+  .door:hover{background:var(--fg);color:var(--bg)}
+  .door:hover .door__k,.door:hover::after{color:inherit}
+}
+
+/* Véhicules : cartes séparées, textes alignés, bouton centré en bas de chaque carte */
+.cells--cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:0 var(--gut) 56px;background:none;border:0;flex:none}
+.cells--cards .card{border:1px solid var(--fg)}
+.cells--cards .card__body{flex:1;padding:22px 20px 20px;gap:10px}
+.cells--cards .card__body p{flex:1}
+.cells--cards .card__cta{margin-top:6px}
+
+/* Galeries : photos séparées par un espace net, cadre fin, indice « + » toujours visible */
+.gal__head{padding-bottom:24px}
+.gal__grid{gap:10px;padding:0 var(--gut) 36px;margin-right:0}
+.gal__foot{border-top:0;padding:0 var(--gut) 52px}
+.gi{aspect-ratio:3/2;border:1px solid var(--fg)}
+.gal__grid .gi::after{content:none}
+.gi__z{position:absolute;right:8px;bottom:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);border:1px solid var(--fg)}
+.gi__z::before{content:"+";font-size:24px;line-height:1;font-weight:400}
+.gi:focus-visible .gi__z{background:var(--fg);color:var(--bg)}
+@media (hover:hover){.gi:hover .gi__z{background:var(--fg);color:var(--bg)}}
+@media (min-width:720px){.gal__grid{gap:14px}}
+@media (min-width:1100px){.gal__grid{gap:16px}}
+.chip-b{min-height:48px}
+
+/* Pages d'information : photos séparées de la même façon */
+.mosaic{gap:12px;padding:56px var(--gut);align-content:start}
+.mosaic .gi:first-child,.mosaic--2 .gi{aspect-ratio:3/2}
+.mosaic .gi{aspect-ratio:3/2}
+.mosaic .gi::after,.mosaic .gi:first-child::after{content:none}
+.mosaic--3 .gi:nth-child(3)::after{content:none}
+@media (max-width:959px){.mosaic{padding:36px var(--gut)}}
+
+/* Résidences : grande photo cadrée, vignettes séparées, vignette choisie entourée de la couleur de la maison */
+.shots{gap:12px;padding:20px clamp(20px,3vw,44px) 24px}
+.shots__main{flex:none;min-height:0;aspect-ratio:3/2;border:1px solid var(--fg)}
+.shots__thumbs{gap:12px;background:none;border-top:0}
+.shots__t{border:1px solid var(--fg)}
+.shots__t[aria-pressed="true"]::after{content:none}
+.shots__t[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:3px}
+.shots__zoom{position:absolute;right:0;bottom:0;display:flex;align-items:stretch;background:var(--bg);color:var(--fg);border-top:1px solid var(--fg);border-left:1px solid var(--fg);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.shots__n{display:flex;align-items:center;padding:0 14px;min-height:44px}
+.shots__go{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:44px;border-left:1px solid var(--fg);background:var(--fg);color:var(--bg)}
+.shots__go::before{content:"+";font-size:22px;line-height:1;letter-spacing:0}
+.detail .shots + .detail__body{border-top:1px solid var(--fg)}
+
+/* Pied de page : « Suivre » et les icônes centrés */
+.follow{align-items:center}
+.follow__t{text-align:center}
+.socials{justify-content:center;margin:0}
