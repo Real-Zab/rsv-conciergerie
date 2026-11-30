@@ -211,6 +211,7 @@
   "bkMail": "E-mail : [ADRESSE]",
   "bkDelay": "Réponse sous [DÉLAI], 7 jours sur 7",
   "bkIncludes": "Votre séjour comprend",
+  "bkMulti": "Plusieurs choix possibles.",
   "chips": [
    "Résidence",
    "Véhicule",
@@ -443,6 +444,7 @@
   "bkMail": "Email: [ADDRESS]",
   "bkDelay": "Reply within [DELAY], 7 days a week",
   "bkIncludes": "Your stay includes",
+  "bkMulti": "You can choose several.",
   "chips": [
    "Residence",
    "Vehicle",

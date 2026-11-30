@@ -177,7 +177,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:col
 /* Tablette en paysage : la barre garde les quatre pages, "Réserver" reste dans les pages */
 @media (min-width:960px) and (max-width:1199px){
   .bar{gap:0 20px}
-  .bar .btn{display:none}
 }
 /* Téléphone et tablette en portrait : les volets s'empilent */
 @media (max-width:959px){
@@ -326,3 +325,54 @@ html.is-lb{overflow:hidden}
 .follow{align-items:center}
 .follow__t{text-align:center}
 .socials{justify-content:center;margin:0}
+
+
+/* ===== Retouches (30/11, 2) : photos sans contour, indice discret, titres, navigation ===== */
+
+/* Photos et vidéos : aucun trait autour, seulement de l'espace entre elles */
+.gi,.shots__main,.shots__t{border:0}
+.media{border-left:0}
+.shots__main{aspect-ratio:3/2}
+.shots__t{opacity:.55;transition:opacity .2s}
+.shots__t[aria-pressed="true"]{opacity:1;outline:0}
+@media (hover:hover){.shots__t:hover{opacity:.85}}
+.shots__zoom{display:none}
+
+/* Indice discret : un « + » très fin (au survol sur ordinateur, toujours visible sur tactile) */
+.gi__z{position:absolute;right:10px;bottom:8px;width:auto;height:auto;background:none;border:0;color:#FFFFFF;display:block;opacity:.7;pointer-events:none;text-shadow:0 0 8px rgba(0,0,0,.55)}
+.gi__z::before{content:"+";font-size:26px;line-height:1;font-weight:200}
+.gi:focus-visible .gi__z{background:none;color:#FFFFFF;opacity:1}
+.gi img{transition:transform .5s ease}
+@media (hover:hover){
+  .gi__z{opacity:0;transition:opacity .25s}
+  .gi:hover .gi__z{background:none;color:#FFFFFF;opacity:1}
+  .gi:hover img{transform:scale(1.035)}
+}
+@media (prefers-reduced-motion:reduce){.gi img{transition:none}.gi:hover img{transform:none}}
+
+/* Résidences : petits traits sous la photo, le trait actif est plus long et plus clair */
+.shots__main{position:relative}
+.shots__dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.shots__dots i{display:block;width:26px;height:2px;background:#FFFFFF;opacity:.5;transition:width .25s,opacity .25s}
+.shots__dots i.is-on{width:44px;opacity:1}
+
+/* Accueil : titre plus grand, deux boutons sur la même ligne */
+@supports (width:1cqw){.h1--home{font-size:clamp(30px,11.8cqw,100px)}html[lang="en"] .h1--home{font-size:clamp(22px,7.3cqw,84px)}}
+.btn-row--pair{flex-wrap:nowrap;gap:12px}
+.btn-row--pair .btn{flex:1 1 0;min-width:0;padding-left:10px;padding-right:10px;text-align:center;justify-content:center;letter-spacing:.12em}
+@media (max-width:480px){.btn-row--pair .btn{font-size:11px;letter-spacing:.08em}}
+
+/* Barre : « Réserver » devient plein quand on est sur la page de demande */
+.btn--sm[aria-current="page"]{background:var(--fg);color:var(--bg)}
+
+/* Séjour : choix multiples, le ✓ montre ce qui est retenu */
+.chip input:checked+span::before{content:"\2713";margin-right:10px;font-size:15px;line-height:1}
+
+/* Page Véhicules : titre sur une ligne, texte dessous */
+.intro{display:block;container-type:inline-size}
+.intro>.stack{flex:none}
+.intro>.lead{margin-top:20px;max-width:64ch}
+@media (min-width:720px){.intro .h1{white-space:nowrap;font-size:clamp(34px,5.4cqw,72px)}}
+
+/* Titres dans une colonne étroite : ils restent dans leur colonne */
+@media (min-width:960px){.split>.pane:not(.pane--wide) .h1:not(.h1--home){font-size:clamp(32px,2.7vw,48px);overflow-wrap:break-word}}

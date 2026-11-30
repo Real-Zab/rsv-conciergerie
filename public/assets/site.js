@@ -61,6 +61,17 @@
     });
   });
 
+  /* Séjour : « Laissez-nous proposer » exclut les autres choix, et inversement */
+  var incl = $all('input[name="inclus"]');
+  incl.forEach(function (i) {
+    i.addEventListener('change', function () {
+      if (!i.checked) return;
+      incl.forEach(function (o) {
+        if (o !== i && (i.value === 'libre' || o.value === 'libre')) o.checked = false;
+      });
+    });
+  });
+
   /* Envoi des formulaires vers le serveur */
   function send(url, data) {
     return fetch(url, {
@@ -136,7 +147,7 @@
         thumbs.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         main.src = b.dataset.src; main.srcset = b.dataset.srcset;
         main.width = b.dataset.w; main.height = b.dataset.h; main.alt = b.dataset.alt;
-        var n = $('[data-shot-n]', g); if (n) n.textContent = (thumbs.indexOf(b) + 1) + ' / ' + thumbs.length;
+        var at = thumbs.indexOf(b); $all('.shots__dots i', g).forEach(function (d, k) { d.className = k === at ? 'is-on' : ''; });
       });
     });
   });

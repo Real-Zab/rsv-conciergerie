@@ -48,9 +48,9 @@ const X = {
     gVehBerlines: 'Berlines', gVehSuv: 'SUV et 4x4', gVehVans: 'Vans et minibus', gVehConv: 'Cabriolets',
     gHotEyebrow: 'Hôtels partenaires', gHotTitle: 'Une chambre, une suite, une adresse choisie pour vous',
     gHotIntro: 'Une sélection d’hôtels, réservés et suivis par votre concierge.',
-    gHotRooms: 'Chambres et suites', gHotPools: 'Piscines et jardins', gHotFacades: 'Façades', gHotHalls: 'Halls', gHotServices: 'Services',
+    gHotRooms: 'Chambres et suites', gHotBath: 'Salles de bain', gHotTerr: 'Terrasses et vues', gHotPools: 'Piscines et jardins', gHotFacades: 'Façades', gHotHalls: 'Halls', gHotServices: 'Services',
     gExpEyebrow: 'En images', gExpTitle: 'Gorée, Lac Rose, spa et plus encore',
-    gExpDest: 'Destinations et mer', gExpSpa: 'Spa et soins', gExpSport: 'Sport et forme',
+    gExpDest: 'Destinations', gExpSea: 'En mer', gExpSpa: 'Spa et soins', gExpSport: 'Sport et forme',
     gTabEyebrow: 'Tables', gTabTitle: 'Une adresse pour chaque soirée',
     gTabTerr: 'Terrasses', gTabRooms: 'Salles', gTabDishes: 'Plats signature', gTabDrinks: 'Boissons'
   },
@@ -90,9 +90,9 @@ const X = {
     gVehBerlines: 'Sedans', gVehSuv: 'SUVs and 4x4s', gVehVans: 'Vans and minibuses', gVehConv: 'Convertibles',
     gHotEyebrow: 'Partner hotels', gHotTitle: 'A room, a suite, an address chosen for you',
     gHotIntro: 'A selection of hotels, booked and followed by your concierge.',
-    gHotRooms: 'Rooms and suites', gHotPools: 'Pools and gardens', gHotFacades: 'Façades', gHotHalls: 'Lobbies', gHotServices: 'Services',
+    gHotRooms: 'Rooms and suites', gHotBath: 'Bathrooms', gHotTerr: 'Terraces and views', gHotPools: 'Pools and gardens', gHotFacades: 'Façades', gHotHalls: 'Lobbies', gHotServices: 'Services',
     gExpEyebrow: 'In pictures', gExpTitle: 'Gorée, Lac Rose, spa and more',
-    gExpDest: 'Destinations and sea', gExpSpa: 'Spa and treatments', gExpSport: 'Fitness',
+    gExpDest: 'Destinations', gExpSea: 'At sea', gExpSpa: 'Spa and treatments', gExpSport: 'Fitness',
     gTabEyebrow: 'Dining', gTabTitle: 'An address for every evening',
     gTabTerr: 'Terraces', gTabRooms: 'Dining rooms', gTabDishes: 'Signature dishes', gTabDrinks: 'Drinks'
   }
@@ -120,7 +120,7 @@ const SOCIALS = [['instagram', 'Instagram', '#'], ['tiktok', 'TikTok', '#'], ['f
 
 function layout(page, lang, body) {
   const t = T[lang], x = X[lang], other = lang === 'en' ? 'fr' : 'en';
-  const nav = [['res', t.nav[0]], ['veh', t.nav[1]], ['exp', t.nav[2]], ['book', t.nav[3]]];
+  const nav = [['res', t.nav[0]], ['veh', t.nav[1]], ['exp', t.nav[2]]];
   const more = [['member', t.more[0]], ['events', t.more[1]], ['exp', t.more[2], '#offres'], ['about', t.more[3]], ['book', t.more[4]], ['legal', t.more[5]]];
   const cur = (p) => (p === page ? ' aria-current="page"' : '');
   const title = page === 'home' ? `${x.site} · ${x.titles.home}` : `${x.titles[page]} · ${x.site}`;
@@ -152,7 +152,7 @@ function layout(page, lang, body) {
 </div>
 <nav class="bar" aria-label="${esc(t.navAria)}">
 ${nav.map(([p, l]) => `<a href="${url(p, lang)}"${cur(p)}>${esc(l)}</a>`).join('\n')}
-<a class="btn btn--sm" href="${url('book', lang)}">${esc(t.book)}</a>
+<a class="btn btn--sm" href="${url('book', lang)}"${cur('book')}>${esc(t.book)}</a>
 </nav>
 <div class="head__right">
 <div class="lang" data-lang>
@@ -169,7 +169,7 @@ ${nav.map(([p, l]) => `<a href="${url(p, lang)}"${cur(p)}>${esc(l)}</a>`).join('
 <nav class="drawer" id="volet" data-drawer hidden aria-label="${esc(t.menuAria)}">
 <div class="drawer__site">
 ${nav.map(([p, l]) => `<a href="${url(p, lang)}"${cur(p)}>${esc(l)}</a>`).join('\n')}
-<a class="btn btn--full" href="${url('book', lang)}">${esc(t.book)}</a>
+<a class="btn btn--full" href="${url('book', lang)}"${cur('book')}>${esc(t.book)}</a>
 </div>
 ${more.map(([p, l, h]) => `<a href="${url(p, lang)}${h || ''}">${esc(l)}</a>`).join('\n')}
 <a class="drawer__login" href="${url('login', lang)}"><span>${esc(t.loginLabel)}</span>${ICON.login}</a>
@@ -246,7 +246,7 @@ const gi = (n, i, lang, x, sizes) => `<button type="button" class="gi" data-gi d
 
 // Galerie avec filtres et « Voir plus » : une dizaine de photos d'abord, le reste à la demande.
 function gallery(lang, x, g) {
-  const lists = g.groups.map(([, pres]) => pres.flatMap(slugs));
+  const lists = g.groups.map(([, pres]) => pres.flatMap((p) => (/-\d\d$/.test(p) ? [p] : slugs(p))));
   const all = [];
   lists.forEach((l, i) => l.forEach((n) => all.push([n, i])));
   const chips = g.groups.length > 1 ? `<div class="chips" role="group" aria-label="${esc(g.title)}">
@@ -272,7 +272,7 @@ ${all.map(([n, i]) => gi(n, i, lang, x, '(min-width:1100px) 25vw, (min-width:720
 function shots(lang, x, list, first) {
   const p = (n) => P[n];
   return `<div class="shots" data-gal-shots>
-<button type="button" class="shots__main" data-shot-main aria-label="${esc(x.galOpen)}">${pic(list[0], lang, '(min-width:960px) 50vw, 100vw', first)}<span class="shots__zoom" aria-hidden="true"><span class="shots__n" data-shot-n>1 / ${list.length}</span><span class="shots__go">${esc(x.galZoom)}</span></span></button>
+<button type="button" class="shots__main" data-shot-main aria-label="${esc(x.galOpen)}">${pic(list[0], lang, '(min-width:960px) 50vw, 100vw', first)}<span class="gi__z" aria-hidden="true"></span>${list.length > 1 ? `<span class="shots__dots" aria-hidden="true">${list.map((n, k) => `<i${k === 0 ? ' class="is-on"' : ''}></i>`).join('')}</span>` : ''}</button>
 ${list.length > 1 ? `<div class="shots__thumbs">
 ${list.map((n, k) => `<button type="button" class="shots__t" data-thumb data-full="${full(n)}" data-src="/photos/${n}-768.webp" data-srcset="/photos/${n}-768.webp 768w, /photos/${n}-1536.webp ${Math.min(1536, p(n).w)}w" data-w="${p(n).w}" data-h="${p(n).h}" data-alt="${esc(p(n)[lang])}" aria-pressed="${k === 0}" aria-label="${esc(p(n)[lang])} ${k + 1}/${list.length}"><img src="/photos/${n}-768.webp" width="${p(n).w}" height="${p(n).h}" alt="" loading="lazy" decoding="async"></button>`).join('\n')}
 </div>` : ''}
@@ -287,7 +287,7 @@ const RES_SHOTS = [
   ['experiences-destinations-03', 'experiences-destinations-01']
 ];
 const VEH_SHOTS = ['vehicules-berlines-05', 'vehicules-suv-07', 'vehicules-vans-09', 'vehicules-berlines-13'];
-const EXP_SHOTS = ['experiences-destinations-02', 'experiences-destinations-09', 'experiences-destinations-04', 'restaurants-terrasses-05', 'experiences-spa-07', null];
+const EXP_SHOTS = ['experiences-destinations-02', 'experiences-destinations-09', 'experiences-destinations-04', 'restaurants-terrasses-05', 'experiences-spa-07', 'experiences-destinations-08'];
 
 // Page d'information : texte à gauche, photos à droite (sous le texte sur téléphone).
 function mosaic(lang, x, names) {
@@ -303,7 +303,7 @@ const pages = {
 <div class="eyebrow">${esc(t.homeEyebrow)}</div>
 <h1 class="h1 h1--home"><span class="ln">${esc(t.homeH1a)}</span><span class="ln">${esc(t.homeH1b)} <em class="acc">${esc(t.homeH1c)}</em>.</span></h1>
 <p class="lead">${esc(t.homeP)}</p>
-<div class="btn-row">
+<div class="btn-row btn-row--pair">
 <a class="btn btn--full" href="${url('book', lang)}">${esc(t.ctaPlan)}</a>
 <a class="btn" href="${url('res', lang)}">${esc(t.ctaRes)}</a>
 </div>
@@ -335,7 +335,7 @@ ${shots(lang, x, RES_SHOTS[i], i === 0)}
 <div class="detail__top"><h2 class="detail__h">${esc(r[0])}</h2><span class="caps acc">${esc(r[1])}</span></div>
 <p>${esc(r[3])}</p>
 <div class="facts"><span>${esc(t.fCap)}</span><span>${esc(t.fBed)}</span><span>${esc(t.fNight)}</span></div>
-<div class="btn-row">
+<div class="btn-row btn-row--pair">
 <a class="btn btn--full" href="${url('book', lang)}">${esc(t.ctaPlan)}</a>
 <a class="btn" href="${url('veh', lang)}">${esc(t.ctaAddVeh)}</a>
 </div>
@@ -343,7 +343,7 @@ ${shots(lang, x, RES_SHOTS[i], i === 0)}
 </article>`).join('\n')}
 </div>
 </div>
-${gallery(lang, x, { id: 'gal-hotels', eyebrow: x.gHotEyebrow, title: x.gHotTitle, intro: x.gHotIntro, groups: [[x.gHotRooms, ['hotels-chambres']], [x.gHotPools, ['hotels-piscines']], [x.gHotFacades, ['hotels-facades']], [x.gHotHalls, ['hotels-halls']], [x.gHotServices, ['hotels-services']]] })}`,
+${gallery(lang, x, { id: 'gal-hotels', eyebrow: x.gHotEyebrow, title: x.gHotTitle, intro: x.gHotIntro, groups: [[x.gHotRooms, ['hotels-chambres-01', 'hotels-chambres-06', 'hotels-chambres-04', 'hotels-chambres-11', 'hotels-chambres-13', 'hotels-chambres-10', 'hotels-chambres-05', 'hotels-chambres-14', 'hotels-chambres-07', 'hotels-facades-02', 'hotels-chambres-02']], [x.gHotBath, ['hotels-chambres-08', 'hotels-chambres-09', 'hotels-chambres-03', 'hotels-chambres-12']], [x.gHotPools, ['hotels-piscines-06', 'hotels-piscines-07', 'hotels-piscines-03', 'hotels-piscines-08', 'hotels-piscines-05', 'hotels-piscines-09', 'hotels-piscines-01', 'hotels-piscines-02', 'hotels-facades-03']], [x.gHotTerr, ['hotels-facades-06', 'hotels-piscines-04', 'hotels-facades-07', 'hotels-facades-04']], [x.gHotFacades, ['hotels-facades-01', 'hotels-piscines-10', 'hotels-facades-05']], [x.gHotHalls, ['hotels-halls-02', 'hotels-halls-03', 'hotels-halls-04', 'hotels-halls-06', 'hotels-halls-01']], [x.gHotServices, ['hotels-services-01', 'hotels-halls-05', 'hotels-services-02', 'hotels-services-03']]] })}`,
 
   veh: (lang, t, x) => `<section class="intro">
 <div class="stack">
@@ -378,8 +378,8 @@ ${gallery(lang, x, { id: 'gal-fleet', eyebrow: x.gVehEyebrow, title: x.gVehTitle
 ${t.exp.map((e, i) => `<a class="ph tile${EXP_SHOTS[i] ? ' tile--img' : ''}" href="${url('book', lang)}"${i === 5 ? ' id="offres"' : ''}>${EXP_SHOTS[i] ? pic(EXP_SHOTS[i], lang, '(min-width:960px) 25vw, (min-width:560px) 50vw, 100vw', false, '') : ''}<span class="ph__tag">${esc(e[0])}</span><span class="tile__t">${esc(e[1])}</span><span class="ph__txt">${esc(e[2])}</span></a>`).join('\n')}
 </section>
 </div>
-${gallery(lang, x, { id: 'gal-exp', eyebrow: x.gExpEyebrow, title: x.gExpTitle, groups: [[x.gExpDest, ['experiences-destinations']], [x.gExpSpa, ['experiences-spa']], [x.gExpSport, ['experiences-sport']]] })}
-${gallery(lang, x, { id: 'gal-tables', eyebrow: x.gTabEyebrow, title: x.gTabTitle, groups: [[x.gTabTerr, ['restaurants-terrasses']], [x.gTabRooms, ['restaurants-salles']], [x.gTabDishes, ['restaurants-plats']], [x.gTabDrinks, ['restaurants-boissons']]] })}`,
+${gallery(lang, x, { id: 'gal-exp', eyebrow: x.gExpEyebrow, title: x.gExpTitle, groups: [[x.gExpDest, ['experiences-destinations-01', 'experiences-destinations-09', 'experiences-destinations-02', 'experiences-destinations-08', 'experiences-destinations-03']], [x.gExpSea, ['experiences-destinations-04', 'experiences-destinations-05', 'experiences-destinations-06', 'experiences-destinations-07']], [x.gExpSpa, ['experiences-spa']], [x.gExpSport, ['experiences-sport']]] })}
+${gallery(lang, x, { id: 'gal-tables', eyebrow: x.gTabEyebrow, title: x.gTabTitle, groups: [[x.gTabTerr, ['restaurants-terrasses-07', 'restaurants-terrasses-03', 'restaurants-terrasses-05', 'restaurants-terrasses-04', 'restaurants-terrasses-09', 'restaurants-terrasses-06', 'restaurants-terrasses-02', 'restaurants-terrasses-08', 'restaurants-terrasses-10']], [x.gTabRooms, ['restaurants-salles-07', 'restaurants-salles-01', 'restaurants-salles-08', 'restaurants-salles-09', 'restaurants-salles-05', 'restaurants-salles-06', 'restaurants-salles-03', 'restaurants-boissons-01']], [x.gTabDishes, ['restaurants-plats-01', 'restaurants-plats-03', 'restaurants-plats-02', 'restaurants-salles-02', 'restaurants-plats-04', 'restaurants-salles-04', 'restaurants-terrasses-01']]] })}`,
 
   book: (lang, t, x) => `<div class="split">
 <section class="pane pane--narrow pane--between">
@@ -400,6 +400,7 @@ ${gallery(lang, x, { id: 'gal-tables', eyebrow: x.gTabEyebrow, title: x.gTabTitl
 <div class="chips">
 ${t.chips.map((c, i) => `<label class="chip"><input type="checkbox" name="inclus" value="${['residence', 'vehicule', 'experiences', 'libre'][i]}"${i < 2 ? ' checked' : ''}><span>${esc(c)}</span></label>`).join('\n')}
 </div>
+<div class="hint">${esc(t.bkMulti)}</div>
 </fieldset>
 <div class="row">
 <div class="field"><label for="arrivee">${esc(t.bkIn)}</label><input id="arrivee" name="arrivee" type="date"></div>
